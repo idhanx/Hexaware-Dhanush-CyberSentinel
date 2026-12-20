@@ -1,0 +1,34 @@
+task 1 - category bst
+inorder  : ['Apparel', 'Automotive', 'Beauty', 'Books', 'Electronics', 'Furniture', 'Garden', 'Grocery', 'Jewelry', 'Music', 'Pets', 'Shoes', 'Sports', 'Tools', 'Toys']
+preorder : ['Electronics', 'Books', 'Apparel', 'Beauty', 'Automotive', 'Toys', 'Garden', 'Furniture', 'Music', 'Grocery', 'Jewelry', 'Shoes', 'Pets', 'Sports', 'Tools']
+postorder: ['Automotive', 'Beauty', 'Apparel', 'Books', 'Furniture', 'Jewelry', 'Grocery', 'Pets', 'Tools', 'Sports', 'Shoes', 'Music', 'Garden', 'Toys', 'Electronics']
+search Pets: True
+search Cars: False
+
+task 2 - hash table
+hash SKU-101 = 4  hash SKU-110 = 4
+bucket 4 -> [['SKU-101', 'Laptop'], ['SKU-110', 'Mouse']]
+get SKU-101: Laptop  get SKU-110: Mouse  get SKU-999: None
+100000 lookups, my hash table (1000 buckets): 2.3913 sec
+100000 lookups, built-in dict               : 0.0054 sec
+dict is about 445 times faster
+
+task 3 - deployment dependencies
+adjacency list: {'inventory': ['pricing'], 'pricing': ['cart'], 'auth': ['cart', 'orders'], 'cart': ['checkout'], 'orders': ['checkout'], 'checkout': []}
+order (BFS / kahn): ['inventory', 'auth', 'pricing', 'orders', 'cart', 'checkout']
+order (DFS)       : ['auth', 'orders', 'inventory', 'pricing', 'cart', 'checkout']
+cycle? False
+after adding checkout -> inventory
+order (BFS / kahn): None
+cycle? True
+
+task 4 - busiest 3 hour window
+busiest window: hour 17 to hour 20, total requests = 123600
+
+task 5 - gift card pairs
+orders: [10, 20, 25, 30, 35, 40, 40, 50, 60, 70]
+gift card 70: [(10, 60), (20, 50), (30, 40)]
+gift card 80: [(10, 70), (20, 60), (30, 50), (40, 40)]
+gift card 500: []
+
+all asserts passed

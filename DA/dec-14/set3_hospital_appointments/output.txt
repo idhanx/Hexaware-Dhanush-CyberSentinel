@@ -1,0 +1,44 @@
+Task 1: 20000 patients, 1000 look-ups
+linear: 145.3 ms
+binary: 1.49 ms
+binary is about 98 times faster
+linear checks about 10000 ids per look-up, binary about 15 (log2 of 20000)
+binary needs the ids sorted first, that is a one time cost
+
+Task 2: sort by urgency then arrival time
+2000 appointments
+selection sort: swaps 1988 time 0.2 s
+quick sort    : swaps 14852 time 0.0032 s
+same order: True
+selection sort always does n(n-1)/2 comparisons but very few swaps
+quick sort does more swaps but far fewer comparisons so it is much faster
+
+trace of selection sort on (urgency, arrival): [(3,10), (1,30), (2,5), (1,10)]
+start : [(3, 10), (1, 30), (2, 5), (1, 10)]
+pass 1 : [(1, 10), (1, 30), (2, 5), (3, 10)]
+pass 2 : [(1, 10), (1, 30), (2, 5), (3, 10)]
+pass 3 : [(1, 10), (1, 30), (2, 5), (3, 10)]
+
+Task 3: double booked slots
+100002 bookings checked in 40 ms
+double booked: 2449 found, first few: [('P16895', 31), ('P16637', 7), ('P28557', 40), ('P34365', 40), ('P10709', 2)]
+a set gives O(1) check for each booking, O(n) for all
+a list scan for each booking would be O(n^2), about 10^10 checks for 100000 bookings
+
+Task 4: walk-in queue and recent patients stack
+called: W-01 W-02
+still waiting: 1
+last viewed: P303
+go back: P303 then P202
+
+Task 5: max appointments in a shift (minutes from 9:00)
+slots: [(0, 150), (10, 60), (30, 90), (60, 120), (90, 150), (120, 180)]
+greedy by earliest end  : [(10, 60), (60, 120), (120, 180)]
+greedy by earliest start: [(0, 150)]
+dp: 3 [(10, 60), (60, 120), (120, 180)]
+starting with the earliest slot takes the long (0, 150) one and only gets 1
+
+now slots with different durations, want most doctor minutes: [(0, 100), (10, 20), (20, 30), (30, 40), (40, 50)]
+greedy by earliest end: [(10, 20), (20, 30), (30, 40), (40, 50)] minutes 40
+dp: 100 minutes [(0, 100)]
+greedy by end time is best for the count but dp is needed when slots have different values

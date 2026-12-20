@@ -1,0 +1,40 @@
+Task 1: search in 100000 sorted ids
+case     binary  linear
+best      1       50000
+average   15.6    51652
+worst     17      100000
+best for binary is the middle element, worst is a missing id
+best for linear is the first element (1 comparison), worst is last or missing
+binary never goes above 17 because log2(100000) is about 16.6
+
+Task 2: sort statement by posting date
+input    : [(1000, 'T1', 50), (1005, 'T2', 20), (1000, 'T3', 75), (990, 'T4', 10), (1000, 'T5', 5)]
+insertion: [(990, 'T4', 10), (1000, 'T1', 50), (1000, 'T3', 75), (1000, 'T5', 5), (1005, 'T2', 20)]
+merge    : [(990, 'T4', 10), (1000, 'T1', 50), (1000, 'T3', 75), (1000, 'T5', 5), (1005, 'T2', 20)]
+T1, T3, T5 have the same time (1000) and stay in the same order as posted.
+That is stability. If a sort is not stable it could give T5, T1, T3 and then the
+running balance of the statement would be wrong for the same timestamp.
+3000 rows, insertion: 0.068 s, merge: 0.0023 s
+same result: True
+
+Task 3: duplicate postings within 60 seconds
+duplicates (txn id, key, gap in seconds):
+(3, ('A1', 250.0, 'Amazon'), 45)
+txn 3 is a duplicate of txn 1 (45 s). txn 4 is 155 s later and txn 5 is 90 s later so not duplicates.
+used a dict with (account, amount, merchant) as key and last time as value
+one lookup per transaction so O(n) total, a pairwise check would be O(n^2)
+
+Task 4: queue and stack
+backlog size: 3
+reviewed in order: TXN-101 TXN-102 TXN-103
+reverse last adjustment: +2 interest
+reverse next one: -5 correction
+left in stack: 1
+built in check: a y
+
+Task 5: highest and lowest amount
+brute force : min 2.05 max 99998.75 comparisons 199998 time 2.1 ms
+divide conquer: min 2.05 max 99998.75 comparisons 165534 time 10.8 ms
+same answer: True
+divide and conquer uses fewer comparisons (less than 2n) but in python the
+recursion makes it slower. both are O(n).

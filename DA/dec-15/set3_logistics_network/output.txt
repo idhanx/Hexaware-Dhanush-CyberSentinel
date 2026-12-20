@@ -1,0 +1,43 @@
+task 1 - hub bst
+insert order : ['HYD', 'BLR', 'MUM', 'AHM', 'CHE', 'KOL', 'PUN']
+height       : 3
+sorted order : ['AHM', 'BLR', 'CHE', 'HYD', 'KOL', 'MUM', 'PUN']
+height       : 7
+search PUN: True  search XYZ: False
+
+task 2 - duplicate scans
+parcel TRK1002 scanned 2 times at DEL
+parcel TRK1003 scanned 3 times at BLR
+last hub of TRK1003: BLR  TRK9999: None
+
+task 3 - hub network
+DEL -> ['JAI', 'LKO', 'AHM', 'HYD']
+JAI -> ['DEL', 'AHM']
+LKO -> ['DEL', 'KOL']
+AHM -> ['DEL', 'JAI', 'MUM']
+MUM -> ['AHM', 'PUN']
+PUN -> ['MUM', 'HYD']
+HYD -> ['DEL', 'PUN', 'BLR', 'CHE']
+BLR -> ['HYD', 'CHE']
+CHE -> ['HYD', 'BLR', 'KOL']
+KOL -> ['LKO', 'CHE']
+fewest hops MUM -> KOL: ['MUM', 'AHM', 'DEL', 'LKO', 'KOL'] hops = 4
+fewest hops JAI -> BLR: ['JAI', 'DEL', 'HYD', 'BLR'] hops = 3
+reachable from DEL (dfs order): ['DEL', 'JAI', 'AHM', 'MUM', 'PUN', 'HYD', 'BLR', 'CHE', 'KOL', 'LKO']
+reachable from GOA: ['GOA']
+route DEL -> GOA: None
+
+task 4 - best 4 hour window
+best window: hour 15 to 19, total 770, average 192.50
+
+task 5 - route palindrome
+'DEL-MUM-DEL' -> True
+'del > Mum > DEL' -> True
+'BLR, DEL, DEL ,blr' -> True
+'DEL-MUM-BLR' -> False
+'DEL-MUM-LED' -> False
+'' -> True
+' - , ' -> True
+'x' -> True
+
+all asserts passed

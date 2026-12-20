@@ -1,0 +1,24 @@
+task 1 - claim bst
+inorder  : [5001, 5002, 5003, 5005, 5007, 5009, 5011]
+preorder : [5005, 5002, 5001, 5003, 5009, 5007, 5011]
+postorder: [5001, 5003, 5002, 5007, 5011, 5009, 5005]
+search 5007: True  search 5100: False
+inorder gives the claims in sorted order
+
+task 2 - duplicate claims
+duplicate pairs (index, index): [(0, 1), (2, 3)]
+
+task 3 - approval stages
+shortest registration -> settlement: ['registration', 'assessment', 'settlement']
+shortest surveyor -> settlement: ['surveyor', 'settlement']
+settlement -> registration: None
+loop in normal flow? False
+after surveyor -> assessment, loop? True
+
+task 4 - longest run of days over 100
+[90, 120, 130, 80, 101, 150, 160, 170, 99, 105] -> 4
+
+task 5 - merge two sorted lists
+[101, 105, 110, 120] + [102, 105, 111] -> [101, 102, 105, 105, 110, 111, 120]
+
+all tests passed
